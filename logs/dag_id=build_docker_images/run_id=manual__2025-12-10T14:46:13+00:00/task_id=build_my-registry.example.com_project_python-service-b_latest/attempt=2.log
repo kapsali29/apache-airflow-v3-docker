@@ -1,0 +1,15 @@
+{"timestamp":"2025-12-10T14:51:16.946812Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2025-12-10T14:51:16.947457Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/build_images.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2025-12-10T14:51:17.030133Z","level":"warning","event":"The `airflow.operators.python.PythonOperator` attribute is deprecated. Please use `'airflow.providers.standard.operators.python.PythonOperator'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/build_images.py","lineno":4,"logger":"py.warnings"}
+{"timestamp":"2025-12-10T14:51:17.083906Z","level":"info","event":"Building image my-registry.example.com/project/python-service-b:latest from Dockerfile.python.3.11 (context: /opt/airflow/dags/src/files)","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.233381Z","level":"info","event":"Step 1/2 : FROM python:3.11.9-slim","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.233722Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.233860Z","level":"info","event":"---> 8fb099199b9f","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.234021Z","level":"info","event":"Step 2/2 : RUN echo \"hello python 3.11\"","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.234074Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.234111Z","level":"info","event":"---> Using cache","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.234151Z","level":"info","event":"---> af8ed7600073","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.234196Z","level":"info","event":"Successfully built af8ed7600073","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.234238Z","level":"info","event":"Successfully tagged my-registry.example.com/project/python-service-b:latest","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.234279Z","level":"info","event":"Done building my-registry.example.com/project/python-service-b:latest","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:51:17.233586Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":215}

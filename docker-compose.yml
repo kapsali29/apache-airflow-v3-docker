@@ -1,0 +1,129 @@
+version: '3.2'
+volumes:
+  pgdata:
+networks:
+  airflow:
+
+services:
+  postgres:
+    image: postgres:17.7
+    container_name: postgres
+    hostname: postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=airflow
+      - POSTGRES_PASSWORD=airflow
+      - POSTGRES_DB=airflow
+    ports:
+      - 5432:5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - airflow
+
+
+  redis:
+    container_name: redis
+    hostname: redis
+    image: redis:8.4.0
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    ports:
+      - 6379:6379
+    networks:
+      - airflow
+
+  webserver:
+    container_name: webserver
+    hostname: webserver
+    build:
+      context: '.'
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - 9090:8080
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - postgres
+      - redis
+      - initdb
+    command: api-server
+    networks:
+      - airflow
+
+  scheduler:
+    container_name: scheduler
+    hostname: scheduler
+    build:
+      context: '.'
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: scheduler
+    depends_on:
+      - postgres
+      - initdb
+      - webserver
+    networks:
+      - airflow
+
+  worker:
+    container_name: worker
+    hostname: worker
+    build:
+      context: '.'
+      dockerfile: Dockerfile
+    command: bash -c "airflow celery worker"
+    env_file:
+      - .env
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - scheduler
+    networks:
+      - airflow
+
+  initdb:
+    container_name: initdb
+    hostname: initdb
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    entrypoint: /bin/bash
+    command: -c "airflow db migrate"
+    depends_on:
+      - redis
+      - postgres
+    networks:
+      - airflow
+
+  dag-processor:
+    container_name: dag-processor
+    hostname: dag-processor
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: dag-processor
+    depends_on:
+      - postgres
+      - redis
+      - initdb
+    networks:
+      - airflow

@@ -1,0 +1,15 @@
+{"timestamp":"2025-12-10T14:55:35.896186Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2025-12-10T14:55:35.896798Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/build_images.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2025-12-10T14:55:35.962671Z","level":"warning","event":"The `airflow.operators.python.PythonOperator` attribute is deprecated. Please use `'airflow.providers.standard.operators.python.PythonOperator'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/build_images.py","lineno":4,"logger":"py.warnings"}
+{"timestamp":"2025-12-10T14:55:36.013850Z","level":"info","event":"Building image my-registry.example.com/project/node-service-a:latest from Dockerfile.node.14 (context: /opt/airflow/dags/src/files)","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.123137Z","level":"info","event":"Step 1/2 : FROM node:14-alpine","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.123590Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.123757Z","level":"info","event":"---> 434215b487a3","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.123859Z","level":"info","event":"Step 2/2 : RUN echo \"hello alpine\"","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.124037Z","level":"info","event":"","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.125036Z","level":"info","event":"---> Using cache","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.125218Z","level":"info","event":"---> 4faa2f86ad2a","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.125436Z","level":"info","event":"Successfully built 4faa2f86ad2a","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.125556Z","level":"info","event":"Successfully tagged my-registry.example.com/project/node-service-a:latest","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.125845Z","level":"info","event":"Done building my-registry.example.com/project/node-service-a:latest","logger":"task.stdout"}
+{"timestamp":"2025-12-10T14:55:36.123435Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":215}
